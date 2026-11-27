@@ -2073,6 +2073,7 @@
 
       if (isSell) {
         payInfoBox.classList.add('hidden');
+        reminderBox.classList.add('hidden');
         if (methodHeading) methodHeading.classList.add('hidden');
         if (methodButtons) methodButtons.classList.add('hidden');
 
@@ -2083,7 +2084,6 @@
           idLabel.innerHTML = 'اكتب الـ ID فقط <span class="text-red-400">*</span>';
           idInput.placeholder = '5123456789';
           idHint.textContent = 'اكتب الـ ID اللي هيستلم الشدات فقط.';
-          reminderBox.innerHTML = '🎮 بعد إرسال الشعبية أو الجحفلة، خد <span class="underline">إسكرين شوت</span> وابعته مع الـ ID على واتساب أو تيليجرام.';
         } else {
           item.requiresId = false;
           if (idFieldWrap) idFieldWrap.classList.add('hidden');
@@ -2091,7 +2091,6 @@
           receiverLabel.innerHTML = 'اكتب رقم الكاش فقط <span class="text-red-400">*</span>';
           receiverInput.placeholder = '01012345678';
           receiverHint.textContent = 'اكتب رقم الكاش اللي هيستلم الفلوس فقط.';
-          reminderBox.classList.add('hidden');
         }
 
         document.getElementById('submitWhatsappText').textContent = 'إرسال طلب البيع عبر واتساب';
@@ -2191,7 +2190,6 @@
         lines.push(`• المقابل: ${displayTotal}`);
         lines.push(`• نوع الاستلام: ${payoutTypeLabel}`);
         lines.push(payoutTargetLine);
-        lines.push('• هبعت إسكرين شوت التأكيد حالاً 📸');
         formattedMessage = lines.join('\n');
       } else {
         const paymentLabel = checkoutState.paymentMethod === 'vodafone'
@@ -2222,7 +2220,7 @@
       } else {
         copyTextToClipboard(
           formattedMessage,
-          'تم نسخ تفاصيل طلبك! الصق الرسالة في تيليجرام SG STORE مع الإسكرين شوت.'
+          'تم نسخ تفاصيل طلبك! الصق الرسالة في تيليجرام SG STORE.'
         );
         setTimeout(() => {
           window.open(TELEGRAM_STORE_URL, '_blank', 'noopener,noreferrer');
