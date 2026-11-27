@@ -2091,7 +2091,7 @@
           receiverLabel.innerHTML = 'اكتب رقم الكاش فقط <span class="text-red-400">*</span>';
           receiverInput.placeholder = '01012345678';
           receiverHint.textContent = 'اكتب رقم الكاش اللي هيستلم الفلوس فقط.';
-          reminderBox.innerHTML = '💵 بعد إرسال الشعبية أو الجحفلة، خد <span class="underline">إسكرين شوت</span> وابعته مع رقم الكاش على واتساب أو تيليجرام.';
+          reminderBox.classList.add('hidden');
         }
 
         document.getElementById('submitWhatsappText').textContent = 'إرسال طلب البيع عبر واتساب';
@@ -2105,6 +2105,7 @@
         if (idFieldWrap) idFieldWrap.classList.remove('hidden');
         receiverWrap.classList.add('hidden');
         payInfoBox.classList.remove('hidden');
+        reminderBox.classList.remove('hidden');
         document.getElementById('payBtnVodafoneText').textContent = 'فودافون كاش';
         document.getElementById('payBtnInstapayText').textContent = 'انستاباي (InstaPay)';
 
