@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SG STORE | متجر شحن شدات ببجي والألعاب</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Arabic Esports Typography: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090A0F',
+            slateDark: '#0D1117',
+            cardDark: '#131823',
+            electric: '#00D4FF',
+            babyBlue: '#38BDF8',
+            ucGold: '#F59E0B',
+            ucGoldLight: '#FBBF24',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #090A0F;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cyber-grid {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.14), transparent 55%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .uc-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .uc-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 212, 255, 0.65);
+      box-shadow: 0 14px 30px -10px rgba(0, 212, 255, 0.28);
+    }
+
+    .vip-card:hover {
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 14px 32px -10px rgba(245, 158, 11, 0.35);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090A0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00D4FF;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-slate-100 cyber-grid selection:bg-electric selection:text-obsidian">
+
+  <!-- Toast Notification Banner -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none">
+    <div id="toastBox" class="hidden pointer-events-auto rounded-2xl border border-electric/50 bg-slateDark/95 backdrop-blur-md px-4 py-3.5 shadow-2xl shadow-electric/20 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-electric animate-ping shrink-0"></span>
+        <p id="toastMessage" class="text-sm font-extrabold text-white leading-snug"></p>
+      </div>
+      <button type="button" onclick="hideToast()" class="text-xs font-black text-slate-400 hover:text-white px-2 py-1 rounded-lg bg-white/5 cursor-pointer">
+        إغلاق
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Security Warning Banner -->
+  <div class="w-full bg-gradient-to-l from-red-950 via-red-900 to-red-950 border-b border-red-500/40 text-white">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-center gap-2.5 text-center">
+      <svg class="w-5 h-5 text-amber-300 shrink-0 animate-pulse" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <p class="text-xs sm:text-sm font-black tracking-wide text-red-100">
+        تحذير أمني: مش بندخل خاص لحد ومش هنكلمك الأول.. أي حد يكلمك الأول اعرف إنه نصاب!
+      </p>
+    </div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-electric to-blue-600 p-[2px] shadow-lg shadow-electric/25">
+          <div class="w-full h-full rounded-[14px] bg-slateDark flex items-center justify-center">
+            <span class="font-black text-xl sm:text-2xl tracking-tighter bg-gradient-to-l from-electric to-babyBlue bg-clip-text text-transparent">
+              SG
+            </span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl sm:text-2xl font-black tracking-tight text-white group-hover:text-electric transition">
+              SG STORE
+            </span>
+            <span class="px-2 py-0.5 rounded-md bg-electric/15 border border-electric/30 text-electric text-[10px] sm:text-xs font-black">
+              OFFICIAL
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs font-bold text-slate-400">
+            شحن فوري وآمن لجميع الألعاب العالمية
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://t.me/sgstoree3"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 sm:px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 font-black text-xs sm:text-sm flex items-center gap-1.5 transition"
+        >
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+          </svg>
+          <span>قناة الضمانات</span>
+        </a>
+
+        <a
+          href="https://wa.me/201507807760"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 sm:px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-black text-xs sm:text-sm flex items-center gap-1.5 transition"
+          title="تواصل واتساب 01507807760"
+        >
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>واتساب: <span dir="ltr" class="num-tabular">01507807760</span></span>
+        </a>
+
+        <a
+          href="https://t.me/SG_STORE_1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3 sm:px-4 py-2.5 rounded-xl bg-electric/15 hover:bg-electric/25 border border-electric/40 text-electric font-black text-xs sm:text-sm flex items-center gap-1.5 transition"
+          title="تواصل تيليجرام @SG_STORE_1"
+        >
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>تيليجرام: <span dir="ltr">@SG_STORE_1</span></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+
+    <!-- Hero & Active Purchase Gift Event Banner -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slateDark via-[#101829] to-obsidian border border-electric/30 p-6 sm:p-9 shadow-2xl">
+      <div class="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-electric/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-amber-500/15 blur-3xl"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-black">
+            <span>🔥 عرض لفترة محدودة</span>
+            <span class="text-slate-400">•</span>
+            <span>ينتهي يوم 30 نوفمبر (11/30)</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+            حدث هدايا الشراء رجع تاني!
+            <span class="block text-transparent bg-clip-text bg-gradient-to-l from-electric via-babyBlue to-amber-300 mt-1">
+              دلوقتي بتاخد شدات أكتر بكتير من الأول
+            </span>
+          </h1>
+
+          <p class="text-sm sm:text-base font-bold text-slate-300 leading-relaxed max-w-2xl">
+            للناس اللي متعرفش الحدث اتجدد تاني وهيخلص يوم <span class="text-amber-300 font-black">11/30</span>.
+            اشحن شدات ببجي العالمية بالـ <span class="text-electric font-black">ID</span> بأقوى الأسعار في مصر، ومتاح شحن فري فاير، كول اوف ديوتي، فيفا، بيس، وموبايل ليجند، وشراء الشعبية والجحفلة.
+          </p>
+
+          <div class="rounded-2xl bg-amber-500/10 border border-amber-400/35 p-3.5 sm:p-4 flex items-start gap-3">
+            <span class="text-xl shrink-0">⚠️</span>
+            <p class="text-xs sm:text-sm font-black text-amber-200 leading-relaxed">
+              ملحوظة مهمة: بتستلم الشدات الأساسية فوراً، وبتستلم <span class="underline decoration-amber-400">الزيادة الإضافية (+)</span> من داخل اللعبة من <span class="text-white">حدث هدايا الشراء</span>.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <div class="rounded-2xl bg-obsidian/80 border border-slate-800 p-4 sm:p-5 text-center space-y-3">
+            <div class="text-xs font-black text-electric uppercase tracking-wider">
+              الوقت المتبقي على انتهاء الحدث (11/30)
+            </div>
+            <div id="countdownGrid" dir="ltr" class="grid grid-cols-4 gap-2 num-tabular">
+              <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
+                <div id="cdDays" class="text-xl sm:text-2xl font-black text-white">03</div>
+                <div class="text-[10px] font-bold text-slate-400">يوم</div>
+              </div>
+              <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
+                <div id="cdHours" class="text-xl sm:text-2xl font-black text-electric">06</div>
+                <div class="text-[10px] font-bold text-slate-400">ساعة</div>
+              </div>
+              <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
+                <div id="cdMinutes" class="text-xl sm:text-2xl font-black text-white">47</div>
+                <div class="text-[10px] font-bold text-slate-400">دقيقة</div>
+              </div>
+              <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
+                <div id="cdSeconds" class="text-xl sm:text-2xl font-black text-amber-400">00</div>
+                <div class="text-[10px] font-bold text-slate-400">ثانية</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-l from-electric/10 to-slateDark border border-electric/30 p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-extrabold text-slate-400">فودافون كاش / انستاباي</div>
+              <div dir="ltr" class="text-lg sm:text-xl font-black text-white num-tabular tracking-wide">
+                01033511989
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="copyCashNumber('تم نسخ رقم التحويل (01033511989) بنجاح!')"
+              class="px-3.5 py-2.5 rounded-xl bg-electric hover:bg-babyBlue text-obsidian font-black text-xs sm:text-sm transition cursor-pointer shrink-0 shadow-md shadow-electric/20"
+            >
+              نسخ الرقم
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Games Strip -->
+    <section aria-label="الألعاب المتاحة للشحن" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm sm:text-base font-black text-slate-300 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-electric"></span>
+          الألعاب المتاح شحنها في المتجر
+        </h2>
+        <span class="text-xs font-bold text-slate-400">اختر اللعبة أو الباقة بالأسفل</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+        <button type="button" onclick="switchTab('pubg')" class="game-pill group rounded-2xl bg-slateDark border border-electric/50 p-3 text-right hover:border-electric transition cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">🪂</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-electric/15 text-electric">ID شحن</span>
+          </div>
+          <div class="text-sm font-black text-white group-hover:text-electric transition">ببجي العالمية</div>
+          <div class="text-[11px] font-bold text-slate-400">PUBG Mobile</div>
+        </button>
+
+        <button type="button" onclick="switchTab('popularity')" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 p-3 text-right hover:border-amber-400/60 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">🔥</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300">شراء شعبية</span>
+          </div>
+          <div class="text-sm font-black text-white group-hover:text-amber-300 transition">شعبية وجحفلة</div>
+          <div class="text-[11px] font-bold text-slate-400">الناس تبيع لـ SG</div>
+        </button>
+
+        <button type="button" onclick="switchTab('freefire', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 p-3 text-right hover:border-electric/60 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">💎</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-300">جواهر</span>
+          </div>
+          <div class="text-sm font-black text-white group-hover:text-electric transition">فري فاير</div>
+          <div class="text-[11px] font-bold text-slate-400">Free Fire</div>
+        </button>
+
+        <button type="button" onclick="switchTab('fifa', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 p-3 text-right hover:border-electric/60 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">⚽</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-300">FC Points</span>
+          </div>
+          <div class="text-sm font-black text-white group-hover:text-electric transition">فيفا</div>
+          <div class="text-[11px] font-bold text-slate-400">FIFA / FC</div>
+        </button>
+
+        <button type="button" onclick="selectCustomGameAndSwitch('كول اوف ديوتي (Call of Duty)')" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 p-3 text-right hover:border-electric/60 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">🎯</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-300">CP نقاط</span>
+          </div>
+          <div class="text-sm font-black text-white group-hover:text-electric transition">كول اوف ديوتي</div>
+          <div class="text-[11px] font-bold text-slate-400">Call of Duty</div>
+        </button>
+
+        <button type="button" onclick="switchTab('pes', true)" class="game-pill group rounded-2xl bg-slateDark border border-slate-800 p-3 text-right hover:border-electric/60 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-lg">🏆</span>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-white/5 text-slate-300">كوينز</span>
+          </div>
+          <div class="text-sm font-black text-white group-hover:text-electric transition">بيس</div>
+          <div class="text-[11px] font-bold text-slate-400">eFootball PES</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Category Tabs & Search/Filter Bar -->
+    <section id="storeSection" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slateDark/90 border border-slate-800 p-3 sm:p-4 rounded-3xl">
+        <div role="tablist" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 w-full md:w-auto flex-1">
+          <button
+            id="tabBtn-pubg"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            onclick="switchTab('pubg')"
+            class="tab-btn px-3 py-3 rounded-2xl bg-electric text-obsidian font-black text-xs sm:text-sm shadow-lg shadow-electric/20 transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>🆔</span>
+            <span>ببجي UC</span>
+          </button>
+
+          <button
+            id="tabBtn-freefire"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="switchTab('freefire')"
+            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>💎</span>
+            <span>فري فاير</span>
+          </button>
+
+          <button
+            id="tabBtn-fifa"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="switchTab('fifa')"
+            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>⚽</span>
+            <span>فيفا FC</span>
+          </button>
+
+          <button
+            id="tabBtn-popularity"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="switchTab('popularity')"
+            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>🔥</span>
+            <span>شعبية وجحفلة</span>
+          </button>
+
+          <button
+            id="tabBtn-growth"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="switchTab('growth')"
+            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>🌟</span>
+            <span>الازدهار QR</span>
+          </button>
+
+          <button
+            id="tabBtn-pes"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="switchTab('pes')"
+            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>🏆</span>
+            <span>بيس Coins</span>
+          </button>
+
+          <button
+            id="tabBtn-other"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="switchTab('other')"
+            class="tab-btn px-3 py-3 rounded-2xl bg-cardDark hover:bg-slate-800 text-slate-200 font-black text-xs sm:text-sm border border-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>🎮</span>
+            <span>ألعاب أخرى</span>
+          </button>
+        </div>
+
+        <div id="pubgSearchWrapper" class="w-full md:w-64 shrink-0">
+          <div class="relative">
+            <input
+              id="ucSearchInput"
+              type="text"
+              oninput="renderPubgPackages()"
+              placeholder="ابحث بالكمية أو السعر..."
+              class="w-full rounded-2xl bg-obsidian border border-slate-700 focus:border-electric outline-none px-4 py-3 text-sm font-bold text-white placeholder-slate-500 transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: PUBG Mobile Global UC Packages -->
+      <div id="tabPanel-pubg" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+              <span>أسعار شحن ببجي العالمية 🆔</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-electric/15 text-electric text-xs font-black">17 باقة</span>
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
+              الشحن عن طريق الـ ID فقط — الزيادة تُستلم من حدث هدايا الشراء داخل اللعبة
+            </p>
+          </div>
+          <span class="text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl">
+            الأسعار بالجنيه المصري (L.E)
+          </span>
+        </div>
+
+        <div id="pubgPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- TAB 2: Popularity & Jahfala Buying -->
+      <div id="tabPanel-popularity" class="hidden space-y-6">
+        <div class="rounded-3xl bg-gradient-to-l from-amber-500/15 via-slateDark to-cardDark border border-amber-400/35 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-black">
+              <span>🖱️ شراء الشعبية والجحفلة</span>
+              <span>•</span>
+              <span>الناس تبيع و SG STORE يشتري</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white">
+              بيع شعبيتك أو الجحفلة واستلم كاش أو شدات UC فوراً 💯
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-slate-300 leading-relaxed">
+              لو معاك شعبية أو جحفلة وعايز تبيعها، اختار الباقة المناسبة وحدد الكمية، واختار طريقة الاستلام: لو فلوس اكتب رقم الكاش بس، ولو شدات UC اكتب الـ ID فقط.
+            </p>
+          </div>
+          <span class="px-3.5 py-2 rounded-2xl bg-obsidian/90 border border-amber-400/30 text-amber-300 text-xs font-black shrink-0">
+            شروط الحساب: ليفل فوق 45 💯
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-lg sm:text-xl font-black text-white">
+              🖱️ أسعار شراء الشعبية (ليفل فوق 45) 💯
+            </h3>
+            <span class="text-xs font-black text-emerald-300">استلام كاش / شدات</span>
+          </div>
+          <div id="popCashGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-lg sm:text-xl font-black text-amber-300">
+              🔽 الجحفله 🔽
+            </h3>
+            <span class="text-xs font-black text-amber-300">كروت وهيلي</span>
+          </div>
+          <div id="popJahfalaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-lg sm:text-xl font-black text-electric">
+              🔽 اليواسي (شراء الشعبية والجحفلة مقابل UC) 🔽
+            </h3>
+            <span class="text-xs font-black text-electric">استلام شدات UC</span>
+          </div>
+          <div id="popUcGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Growth Packs (QR) & Repeatable Gems -->
+      <div id="tabPanel-growth" class="hidden space-y-5">
+        <div class="px-1">
+          <h2 class="text-xl sm:text-2xl font-black text-white">
+            شحن حزم الازدهار (QR) والجواهر 🌟
+          </h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
+            حزم الازدهار تُشحن بنظام الـ QR السريع، والجواهر متاح تكرارها بأي كمية
+          </p>
+        </div>
+
+        <div id="growthPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- TAB: Free Fire Alone -->
+      <div id="tabPanel-freefire" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+              <span>أسعار شحن جواهر فري فاير 💎</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-electric/15 text-electric text-xs font-black">8 باقات</span>
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
+              اختر باقة الجواهر واكتب الـ ID بتاعك في فري فاير لإرسال الطلب فوراً
+            </p>
+          </div>
+          <span class="text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl">
+            الأسعار بالجنيه المصري (L.E)
+          </span>
+        </div>
+
+        <div id="freeFirePackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- TAB: FIFA Alone -->
+      <div id="tabPanel-fifa" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+              <span>أسعار شحن فيفا (FC Points) ⚽</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-electric/15 text-electric text-xs font-black">9 باقات</span>
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
+              اختر باقة النقاط واكتب بيانات حسابك لإرسال طلب الشحن فوراً
+            </p>
+          </div>
+          <span class="text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl">
+            الأسعار بالجنيه المصري (L.E)
+          </span>
+        </div>
+
+        <div id="fifaPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- TAB: eFootball PES Alone -->
+      <div id="tabPanel-pes" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+              <span>أسعار شحن بيس (eFootball Coins) 🏆</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-electric/15 text-electric text-xs font-black">10 باقات</span>
+            </h2>
+            <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
+              اختر باقة الكوينز واكتب بيانات حسابك في بيس لإرسال طلب الشحن فوراً
+            </p>
+          </div>
+          <span class="text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl">
+            الأسعار بالجنيه المصري (L.E)
+          </span>
+        </div>
+
+        <div id="pesPackagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- TAB: Other Games Alone -->
+      <div id="tabPanel-other" class="hidden">
+        <div class="rounded-3xl bg-slateDark border border-slate-800 p-6 sm:p-8 max-w-3xl mx-auto space-y-6 shadow-xl">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-electric/15 border border-electric/30 text-electric text-xs font-black">
+              شحن جميع الألعاب
+            </span>
+            <h2 class="text-xl sm:text-3xl font-black text-white">
+              اطلب شحن لأي لعبة تانية بأفضل سعر
+            </h2>
+            <p class="text-sm font-bold text-slate-400 leading-relaxed">
+              متاح شحن فري فاير، كول اوف ديوتي، فيفا، بيس، وموبايل ليجند. اختر اللعبة واكتب الباقة أو الكمية المطلوبة وهنرد عليك فوراً بالسعر.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="customGameSelect" class="block text-sm font-black text-slate-200 mb-2">
+                اختر اللعبة
+              </label>
+              <select
+                id="customGameSelect"
+                class="w-full rounded-2xl bg-obsidian border border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-sm sm:text-base font-black text-white"
+              >
+                <option value="فري فاير (Free Fire)">فري فاير (Free Fire)</option>
+                <option value="كول اوف ديوتي (Call of Duty)">كول اوف ديوتي (Call of Duty)</option>
+                <option value="فيفا موبايل (EA SPORTS FC / FIFA)">فيفا موبايل (EA SPORTS FC / FIFA)</option>
+                <option value="بيس إي فوتبول (eFootball PES)">بيس إي فوتبول (eFootball PES)</option>
+                <option value="موبايل ليجند (Mobile Legends)">موبايل ليجند (Mobile Legends)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="customGamePackInput" class="block text-sm font-black text-slate-200 mb-2">
+                الباقة أو الكمية المطلوبة
+              </label>
+              <input
+                id="customGamePackInput"
+                type="text"
+                placeholder="مثال: 520 جوهرة / 1000 كوينز..."
+                class="w-full rounded-2xl bg-obsidian border border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-sm sm:text-base font-bold text-white placeholder-slate-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="customGamePlayerId" class="block text-sm font-black text-slate-200 mb-2">
+              الـ ID الخاص بحسابك في اللعبة (اختياري للاستفسار)
+            </label>
+            <input
+              id="customGamePlayerId"
+              type="text"
+              dir="ltr"
+              placeholder="Player ID / Tag"
+              class="w-full rounded-2xl bg-obsidian border border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-sm sm:text-base font-black text-white placeholder-slate-500 text-right"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button
+              type="button"
+              onclick="submitCustomGameOrder('whatsapp')"
+              class="py-4 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base shadow-lg shadow-emerald-950 transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>استفسار / طلب عبر واتساب</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="submitCustomGameOrder('telegram')"
+              class="py-4 px-5 rounded-2xl bg-electric hover:bg-babyBlue text-obsidian font-black text-base shadow-lg shadow-electric/20 transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>نسخ الطلب وفتح تيليجرام</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & How to Order Section -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="rounded-3xl bg-slateDark border border-slate-800 p-5 space-y-2">
+        <div class="w-10 h-10 rounded-xl bg-electric/15 text-electric font-black flex items-center justify-center text-lg">1</div>
+        <h3 class="text-base sm:text-lg font-black text-white">اختر الباقة واكتب الـ ID</h3>
+        <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">
+          اضغط على زر "اطلب الآن" أو "بيع الآن"، واكتب رقم الـ ID بتاعك في اللعبة بدقة.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-slateDark border border-slate-800 p-5 space-y-2">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 font-black flex items-center justify-center text-lg">2</div>
+        <h3 class="text-base sm:text-lg font-black text-white">الدفع والاستلام فودافون كاش / انستاباي</h3>
+        <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">
+          رقم التحويل والاستلام الرسمي هو <span dir="ltr" class="text-white font-black">01033511989</span> مع إرسال إسكرين شوت للتأكيد.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-slateDark border border-slate-800 p-5 space-y-2">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 font-black flex items-center justify-center text-lg">3</div>
+        <h3 class="text-base sm:text-lg font-black text-white">تواصل عبر واتساب أو تيليجرام</h3>
+        <p class="text-xs sm:text-sm font-bold text-slate-400 leading-relaxed">
+          ابعت رسالتك الجاهزة على واتساب (<span dir="ltr" class="text-emerald-300 font-black">01507807760</span>) أو تيليجرام (<span dir="ltr" class="text-electric font-black">@SG_STORE_1</span>) للتنفيذ الفوري.
+        </p>
+      </div>
+    </section>
+
+    <!-- Direct Official Contact & Channels Section -->
+    <section aria-label="قنوات التواصل الرسمية" class="rounded-3xl bg-slateDark border border-slate-800 p-5 sm:p-7 space-y-5 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-black text-white">التواصل الرسمي للشحن والضمانات</h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-400 mt-0.5">
+            تواصل معنا مباشرة عبر الرقم الرسمي للواتساب أو حساب التيليجرام المعتمد
+          </p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-black">
+          متاح للرد السريع
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-obsidian border border-emerald-500/30 p-4 flex flex-col justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-black text-emerald-400">واتساب الشحن (WhatsApp)</div>
+            <div dir="ltr" class="text-xl sm:text-2xl font-black text-white num-tabular text-right">
+              01507807760
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a
+              href="https://wa.me/201507807760"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm text-center transition"
+            >
+              فتح واتساب
+            </a>
+            <button
+              type="button"
+              onclick="copyWhatsAppNumber()"
+              class="py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-xs sm:text-sm transition cursor-pointer"
+            >
+              نسخ الرقم
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-obsidian border border-electric/30 p-4 flex flex-col justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-black text-electric">تيليجرام الشحن (Telegram)</div>
+            <div dir="ltr" class="text-xl sm:text-2xl font-black text-white text-right">
+              @SG_STORE_1
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a
+              href="https://t.me/SG_STORE_1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 py-2.5 px-3 rounded-xl bg-electric hover:bg-babyBlue text-obsidian font-black text-xs sm:text-sm text-center transition"
+            >
+              فتح تيليجرام
+            </a>
+            <button
+              type="button"
+              onclick="copyTelegramHandle()"
+              class="py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-xs sm:text-sm transition cursor-pointer"
+            >
+              نسخ اليوزر
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-obsidian border border-amber-500/30 p-4 flex flex-col justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-black text-amber-400">قناة الضمانات والثقة</div>
+            <div dir="ltr" class="text-xl sm:text-2xl font-black text-white text-right">
+              @sgstoree3
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a
+              href="https://t.me/sgstoree3"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-2.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-black text-xs sm:text-sm text-center transition"
+            >
+              🛡️ دخول قناة الضمانات
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complaints & Suggestions Dedicated Box -->
+      <div id="complaintsSection" class="rounded-2xl bg-obsidian/90 border border-rose-500/35 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 text-xs font-black text-rose-400">
+            <span>📢</span>
+            <span>الشكاوى والاقتراحات</span>
+          </div>
+          <div class="text-base sm:text-lg font-black text-white">
+            عندك شكوى أو اقتراح يخص الشحن أو شراء الشعبية؟ تواصل مباشرة على:
+            <span dir="ltr" class="text-rose-300 num-tabular mr-1">01033511989</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href="https://wa.me/201033511989"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs sm:text-sm transition"
+          >
+            واتساب الشكاوى
+          </a>
+          <a
+            href="tel:01033511989"
+            class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-xs sm:text-sm transition"
+          >
+            اتصال مباشر
+          </a>
+          <button
+            type="button"
+            onclick="copyCashNumber('تم نسخ رقم الشكاوى والاقتراحات (01033511989) بنجاح!')"
+            class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 font-black text-xs sm:text-sm transition cursor-pointer"
+          >
+            نسخ الرقم
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-slate-800/90 bg-slateDark/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <div class="rounded-2xl bg-red-950/50 border border-red-500/30 p-4 text-center">
+        <p class="text-xs sm:text-sm font-black text-red-200">
+          ⚠️ تنبيه هام: مش بندخل خاص لحد ومش هنكلمك الأول.. أي حد هيخش يكلمك الأول اعرف إنه نصاب!
+        </p>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-center md:text-right">
+          <div class="text-xl font-black text-white">SG STORE</div>
+          <p class="text-xs font-bold text-slate-400 mt-1">
+            رقم الدفع والشكاوى الرسمي: <span dir="ltr" class="text-electric font-black">01033511989</span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="https://t.me/SG_STORE_1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-electric/15 hover:bg-electric/25 border border-electric/40 text-electric font-black text-xs sm:text-sm transition"
+          >
+            ✈️ تيليجرام الشحن (@SG_STORE_1)
+          </a>
+
+          <a
+            href="https://wa.me/201507807760"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-black text-xs sm:text-sm transition"
+          >
+            💬 واتساب الشحن (01507807760)
+          </a>
+
+          <a
+            href="https://t.me/sgstoree3"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-black text-xs sm:text-sm transition"
+          >
+            🛡️ قناة الضمانات (@sgstoree3)
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Checkout / Order Modal -->
+  <div id="orderModalBackdrop" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div
+      id="orderModalBox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-slateDark border-2 border-electric/40 shadow-2xl p-5 sm:p-6 space-y-5"
+    >
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+        <div>
+          <span id="modalHeaderTag" class="text-[11px] font-black text-electric uppercase">إتمام طلب الشحن</span>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-white">تفاصيل الباقة والدفع</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeOrderModal()"
+          class="w-9 h-9 rounded-xl bg-white/5 hover:bg-red-500/20 text-slate-300 hover:text-red-300 font-black flex items-center justify-center transition cursor-pointer"
+          aria-label="إغلاق النافذة"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-obsidian border border-slate-800 p-4 space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div id="modalPackBadge" class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-md bg-electric/15 text-electric mb-1">
+              شحن ببجي العالمية
+            </div>
+            <div id="modalPackTitle" class="text-base sm:text-lg font-black text-white">
+              60 + 60 UC
+            </div>
+            <div id="modalPackSub" class="text-xs font-bold text-amber-300 mt-0.5">
+              الإجمالي: 120 شدة (منهم 60 من حدث الشراء)
+            </div>
+          </div>
+
+          <div class="text-left shrink-0">
+            <div id="modalTotalLabel" class="text-[11px] font-bold text-slate-400">الإجمالي المطلوب</div>
+            <div id="modalTotalPrice" class="text-2xl sm:text-3xl font-black text-electric num-tabular">
+              65 L.E
+            </div>
+          </div>
+        </div>
+
+        <div id="modalQuantityRow" class="hidden pt-3 border-t border-slate-800 flex items-center justify-between">
+          <span id="modalQuantityLabel" class="text-sm font-black text-slate-200">الكمية (متاح التكرار):</span>
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              onclick="changeModalQuantity(-1)"
+              class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-lg flex items-center justify-center cursor-pointer"
+            >
+              -
+            </button>
+            <span id="modalQuantityValue" class="text-lg font-black text-white num-tabular w-6 text-center">1</span>
+            <button
+              type="button"
+              onclick="changeModalQuantity(1)"
+              class="w-9 h-9 rounded-xl bg-electric text-obsidian font-black text-lg flex items-center justify-center cursor-pointer"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label id="modalPlayerIdLabel" for="modalPlayerIdInput" class="block text-sm font-black text-slate-200 mb-2">
+            أدخل رقم الـ ID في اللعبة <span class="text-red-400">*</span>
+          </label>
+          <input
+            id="modalPlayerIdInput"
+            type="text"
+            dir="ltr"
+            placeholder="مثال: 5123456789"
+            class="w-full rounded-2xl bg-obsidian border-2 border-slate-700 focus:border-electric outline-none px-4 py-3.5 text-base sm:text-lg font-black text-white placeholder-slate-500 text-right num-tabular"
+          />
+          <p id="modalPlayerIdHint" class="text-[11px] font-bold text-slate-400 mt-1.5">
+            تأكد من كتابة الـ ID الخاص بحسابك بدقة.
+          </p>
+        </div>
+
+        <div id="modalReceiverFieldWrapper" class="hidden">
+          <label id="modalReceiverLabel" for="modalReceiverInput" class="block text-sm font-black text-slate-200 mb-2">
+            رقم الاستلام <span class="text-red-400">*</span>
+          </label>
+          <input
+            id="modalReceiverInput"
+            type="text"
+            dir="ltr"
+            placeholder=""
+            class="w-full rounded-2xl bg-obsidian border-2 border-slate-700 focus:border-amber-400 outline-none px-4 py-3.5 text-base sm:text-lg font-black text-white placeholder-slate-500 text-right num-tabular"
+          />
+          <p id="modalReceiverHint" class="text-[11px] font-bold text-slate-400 mt-1.5"></p>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div id="modalMethodHeading" class="text-sm font-black text-slate-200">اختر وسيلة الدفع:</div>
+        <div id="modalMethodButtons" class="grid grid-cols-2 gap-2.5">
+          <button
+            id="payBtn-vodafone"
+            type="button"
+            onclick="selectPaymentMethod('vodafone')"
+            class="py-3 px-3 rounded-2xl border-2 border-red-500 bg-red-500/15 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+            <span id="payBtnVodafoneText">فودافون كاش</span>
+          </button>
+
+          <button
+            id="payBtn-instapay"
+            type="button"
+            onclick="selectPaymentMethod('instapay')"
+            class="py-3 px-3 rounded-2xl border-2 border-slate-700 bg-obsidian text-slate-300 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span class="w-3 h-3 rounded-full bg-purple-400"></span>
+            <span id="payBtnInstapayText">انستاباي (InstaPay)</span>
+          </button>
+        </div>
+
+        <div id="paymentInfoBox" class="rounded-2xl bg-obsidian border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div id="paymentMethodTitle" class="text-xs font-extrabold text-slate-400">
+                رقم محفظة فودافون كاش:
+              </div>
+              <div dir="ltr" class="text-xl sm:text-2xl font-black text-white num-tabular tracking-wider">
+                01033511989
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="copyCashNumber('تم نسخ الرقم 01033511989 بنجاح!')"
+              class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-black text-xs transition cursor-pointer"
+            >
+              نسخ الرقم
+            </button>
+          </div>
+
+          <div id="vodafoneUssdBox" class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold text-slate-400">
+              كود التحويل السريع:
+              <span id="modalUssdCodeText" dir="ltr" class="text-amber-300 font-black num-tabular">*9*7*01033511989*65#</span>
+            </div>
+            <a
+              id="modalUssdDialLink"
+              href="tel:*9*7*01033511989*65%23"
+              class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-xs shadow-md transition inline-flex items-center gap-1.5"
+            >
+              <span>📞 اطلب كود التحويل</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="modalReminderBox" class="rounded-xl bg-amber-500/10 border border-amber-400/30 p-3 text-xs font-black text-amber-200 leading-relaxed">
+          📸 بعد التحويل، خد <span class="underline">اسكرين شوت لرسالة التأكيد</span> وابعتها مع الطلب على واتساب أو تيليجرام.
+        </div>
+      </div>
+
+      <div class="space-y-2.5 pt-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="submitModalOrder('whatsapp')"
+            class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-950 transition flex flex-col items-center justify-center leading-tight cursor-pointer"
+          >
+            <span id="submitWhatsappText">إرسال الطلب عبر واتساب</span>
+            <span dir="ltr" class="text-[11px] font-extrabold text-emerald-100 mt-0.5 num-tabular">01507807760</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="submitModalOrder('telegram')"
+            class="py-3.5 px-4 rounded-2xl bg-electric hover:bg-babyBlue text-obsidian font-black text-sm sm:text-base shadow-lg shadow-electric/25 transition flex flex-col items-center justify-center leading-tight cursor-pointer"
+          >
+            <span id="submitTelegramText">إرسال الطلب عبر تيليجرام</span>
+            <span dir="ltr" class="text-[11px] font-black text-obsidian/80 mt-0.5">@SG_STORE_1</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-center gap-4 pt-1 text-xs font-extrabold text-slate-400">
+          <button type="button" onclick="copyWhatsAppNumber()" class="hover:text-emerald-300 transition cursor-pointer">
+            📋 نسخ رقم الواتساب: <span dir="ltr" class="num-tabular font-black">01507807760</span>
+          </button>
+          <span>•</span>
+          <button type="button" onclick="copyTelegramHandle()" class="hover:text-electric transition cursor-pointer">
+            📋 نسخ تيليجرام: <span dir="ltr" class="font-black">@SG_STORE_1</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAYMENT_NUMBER = '01033511989';
+    const WHATSAPP_LOCAL_NUMBER = '01507807760';
+    const WHATSAPP_NUMBER = '201507807760';
+    const TELEGRAM_HANDLE = '@SG_STORE_1';
+    const TELEGRAM_STORE_URL = 'https://t.me/SG_STORE_1';
+
+    const PUBG_UC_PACKAGES = [
+      { id: 'uc-1', base: 60, bonus: 60, extraGift: false, price: 65, tag: 'بداية سريعة' },
+      { id: 'uc-2', base: 120, bonus: 60, extraGift: false, price: 125, tag: '' },
+      { id: 'uc-3', base: 180, bonus: 60, extraGift: false, price: 180, tag: '' },
+      { id: 'uc-4', base: 325, bonus: 180, extraGift: false, price: 260, tag: 'الأكثر طلباً 🔥' },
+      { id: 'uc-5', base: 385, bonus: 180, extraGift: false, price: 320, tag: '' },
+      { id: 'uc-6', base: 445, bonus: 180, extraGift: false, price: 380, tag: '' },
+      { id: 'uc-7', base: 660, bonus: 480, extraGift: false, price: 520, tag: 'الرويال باس 👑' },
+      { id: 'uc-8', base: 720, bonus: 480, extraGift: false, price: 580, tag: '' },
+      { id: 'uc-9', base: 985, bonus: 480, extraGift: false, price: 810, tag: '' },
+      { id: 'uc-10', base: 1045, bonus: 480, extraGift: false, price: 850, tag: '' },
+      { id: 'uc-11', base: 1320, bonus: 480, extraGift: false, price: 1040, tag: '' },
+      { id: 'uc-12', base: 1800, bonus: 1080, extraGift: false, price: 1300, tag: 'بونص ضخم ⚡' },
+      { id: 'uc-13', base: 1920, bonus: 1080, extraGift: false, price: 1420, tag: '' },
+      { id: 'uc-14', base: 3850, bonus: 1980, extraGift: false, price: 2600, tag: 'VIP ⭐', vip: true },
+      { id: 'uc-15', base: 4175, bonus: 1980, extraGift: false, price: 2860, tag: 'VIP ⭐', vip: true },
+      { id: 'uc-16', base: 8100, bonus: 1980, extraGift: false, price: 5200, tag: 'VIP MAX 💎', vip: true },
+      { id: 'uc-17', base: 16200, bonus: 1980, extraGift: true, price: 10400, tag: 'الباقة الملكية + 🎁', vip: true },
+    ];
+
+    const POP_CASH_ITEMS = [
+      {
+        id: 'pop-10k',
+        badge: 'شعبية ليفل فوق 45 💯',
+        title: 'كل 10k شعبية',
+        subtitle: 'شرط الحساب: ليفل فوق 45 💯',
+        unitValue: 20,
+        unit: 'L.E',
+        repeatable: true,
+        qtyLabel: 'عدد باقات 10k:',
+        cta: 'بيع الآن',
+      },
+      {
+        id: 'pop-50k',
+        badge: 'شعبية ليفل فوق 45 💯',
+        title: 'كل 50k شعبية',
+        subtitle: 'شرط الحساب: ليفل فوق 45 💯',
+        unitValue: 100,
+        unit: 'L.E',
+        repeatable: true,
+        qtyLabel: 'عدد باقات 50k:',
+        cta: 'بيع الآن',
+      },
+      {
+        id: 'pop-100k',
+        badge: 'شعبية ليفل فوق 45 💯',
+        title: 'كل 100k شعبية',
+        subtitle: 'شرط الحساب: ليفل فوق 45 💯',
+        unitValue: 200,
+        unit: 'L.E',
+        repeatable: true,
+        qtyLabel: 'عدد باقات 100k:',
+        cta: 'بيع الآن',
+      },
+      {
+        id: 'pop-heli-cash',
+        badge: 'شراء هيلي فوري 💯',
+        title: 'كل هيلي فوري',
+        subtitle: 'تنفيذ فوري واستلام سريع 💯',
+        unitValue: 320,
+        unit: 'L.E',
+        repeatable: true,
+        qtyLabel: 'عدد الهيلي:',
+        cta: 'بيع الآن',
+      },
+    ];
+
+    const POP_JAHFALA_ITEMS = [
+      {
+        id: 'jahfala-cards',
+        badge: 'الجحفله 📈',
+        title: 'كروت الجحفله',
+        subtitle: 'كروت تبدأ من 150 ج 📈',
+        unitValue: 150,
+        unit: 'L.E (يبدأ من)',
+        repeatable: true,
+        qtyLabel: 'العدد:',
+        cta: 'بيع الجحفلة',
+      },
+      {
+        id: 'jahfala-heli',
+        badge: 'الجحفله 📢',
+        title: 'هيلي الجحفله',
+        subtitle: 'الهيلي من 450 ج 📢',
+        unitValue: 450,
+        unit: 'L.E (من)',
+        repeatable: true,
+        qtyLabel: 'العدد:',
+        cta: 'بيع الجحفلة',
+      },
+    ];
+
+    const POP_UC_ITEMS = [
+      {
+        id: 'pop-uc-50k',
+        badge: 'اليواسي (شراء شعبية)',
+        title: 'كل 50k شعبية',
+        subtitle: 'المقابل: 120 UC',
+        unitValue: 120,
+        unit: 'UC',
+        repeatable: true,
+        qtyLabel: 'عدد باقات 50k:',
+        cta: 'بيع مقابل UC',
+      },
+      {
+        id: 'pop-uc-100k',
+        badge: 'اليواسي (شراء شعبية)',
+        title: 'كل 100k شعبية',
+        subtitle: 'المقابل: 325 UC',
+        unitValue: 325,
+        unit: 'UC',
+        repeatable: true,
+        qtyLabel: 'عدد باقات 100k:',
+        cta: 'بيع مقابل UC',
+      },
+      {
+        id: 'pop-uc-jahfala-50k',
+        badge: 'اليواسي • جحفلة',
+        title: 'جحفلة كل 50k',
+        subtitle: 'المقابل: 180 UC',
+        unitValue: 180,
+        unit: 'UC',
+        repeatable: true,
+        qtyLabel: 'عدد باقات 50k:',
+        cta: 'بيع مقابل UC',
+      },
+      {
+        id: 'pop-uc-jahfala-100k',
+        badge: 'اليواسي • جحفلة',
+        title: 'جحفلة كل 100k',
+        subtitle: 'المقابل: 325+60 UC (385 UC)',
+        unitValue: 385,
+        unit: 'UC',
+        customDisplay: '325+60 UC',
+        repeatable: true,
+        qtyLabel: 'عدد باقات 100k:',
+        cta: 'بيع مقابل UC',
+      },
+    ];
+
+    const PES_COIN_PACKAGES = [
+      { id: 'pes-1', coins: 105, price: 60, tag: 'بداية سريعة' },
+      { id: 'pes-2', coins: 315, price: 150, tag: '' },
+      { id: 'pes-3', coins: 525, price: 255, tag: 'الأكثر طلباً 🔥' },
+      { id: 'pes-4', coins: 1050, price: 510, tag: '' },
+      { id: 'pes-5', coins: 2100, price: 1020, tag: '' },
+      { id: 'pes-6', coins: 3150, price: 1400, tag: '' },
+      { id: 'pes-7', coins: 5250, price: 2300, tag: 'باقة مميزة 🏆' },
+      { id: 'pes-8', coins: 10500, price: 4080, tag: 'VIP ⭐', vip: true },
+      { id: 'pes-9', coins: 15750, price: 5850, tag: 'VIP PRO 🔥', vip: true },
+      { id: 'pes-10', coins: 30000, price: 11500, tag: 'VIP MAX 👑', vip: true },
+    ];
+
+    const FREE_FIRE_PACKAGES = [
+      { id: 'ff-1', gems: 50, price: 30, tag: 'بداية سريعة' },
+      { id: 'ff-2', gems: 100, price: 60, tag: '' },
+      { id: 'ff-3', gems: 210, price: 120, tag: '' },
+      { id: 'ff-4', gems: 310, price: 180, tag: 'الأكثر طلباً 🔥' },
+      { id: 'ff-5', gems: 420, price: 240, tag: '' },
+      { id: 'ff-6', gems: 520, price: 300, tag: '' },
+      { id: 'ff-7', gems: 1060, price: 600, tag: 'باقة مميزة 💎' },
+      { id: 'ff-8', gems: 2200, price: 1200, tag: 'VIP 👑', vip: true },
+    ];
+
+    const FIFA_FC_PACKAGES = [
+      { id: 'fc-1', points: 40, price: 25, tag: 'بداية سريعة' },
+      { id: 'fc-2', points: 100, price: 60, tag: '' },
+      { id: 'fc-3', points: 520, price: 300, tag: 'الأكثر طلباً 🔥' },
+      { id: 'fc-4', points: 1070, price: 600, tag: '' },
+      { id: 'fc-5', points: 2200, price: 1200, tag: '' },
+      { id: 'fc-6', points: 5750, price: 3000, tag: 'باقة مميزة ⚽' },
+      { id: 'fc-7', points: 12000, price: 6000, tag: 'VIP ⭐', vip: true },
+      { id: 'fc-8', points: 24500, price: 12000, tag: 'VIP PRO 🔥', vip: true },
+      { id: 'fc-9', points: 62000, price: 30000, tag: 'VIP MAX 👑', vip: true },
+    ];
+
+    const GROWTH_PACKAGES = [
+      {
+        id: 'qr-1',
+        category: 'حزم الازدهار QR',
+        title: 'حزمة الازدهار 1 (QR)',
+        rewardText: '170 UC + 900 عملة 💵',
+        price: 80,
+        repeatable: false,
+        requiresId: false,
+        badge: 'QR شحن',
+      },
+      {
+        id: 'qr-2',
+        category: 'حزم الازدهار QR',
+        title: 'حزمة الازدهار 2 (QR)',
+        rewardText: '180 UC + 9 جواهر 🌟',
+        price: 180,
+        repeatable: false,
+        requiresId: false,
+        badge: 'QR شحن',
+      },
+      {
+        id: 'qr-3',
+        category: 'حزم الازدهار QR',
+        title: 'حزمة الازدهار 3 (QR)',
+        rewardText: '300 UC + 79 جوهرة 🌟',
+        price: 280,
+        repeatable: false,
+        requiresId: false,
+        badge: 'QR شحن',
+      },
+      {
+        id: 'gem-1',
+        category: 'جواهر ببجي 🌟',
+        title: 'جوهرة 🌟 (متاح التكرار)',
+        rewardText: 'تقدر تطلب أي كمية جواهر',
+        price: 180,
+        repeatable: true,
+        requiresId: true,
+        badge: 'متاح التكرار ♾️',
+      },
+    ];
+
+    const checkoutState = {
+      mode: 'buy',
+      item: null,
+      quantity: 1,
+      paymentMethod: 'vodafone',
+    };
+
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      const msg = document.getElementById('toastMessage');
+      if (!box || !msg) return;
+
+      msg.textContent = message;
+      box.classList.remove('hidden');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        hideToast();
+      }, 3600);
+    }
+
+    function hideToast() {
+      const box = document.getElementById('toastBox');
+      if (box) box.classList.add('hidden');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      } catch (e) {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي، يمكنك النسخ يدوياً.');
+      }
+    }
+
+    function copyCashNumber(msg) {
+      copyTextToClipboard(PAYMENT_NUMBER, msg || 'تم نسخ الرقم 01033511989');
+    }
+
+    function copyWhatsAppNumber() {
+      copyTextToClipboard(
+        WHATSAPP_LOCAL_NUMBER,
+        `تم نسخ رقم واتساب التواصل (${WHATSAPP_LOCAL_NUMBER}) بنجاح!`
+      );
+    }
+
+    function copyTelegramHandle() {
+      copyTextToClipboard(
+        TELEGRAM_HANDLE,
+        `تم نسخ حساب تيليجرام التواصل (${TELEGRAM_HANDLE}) بنجاح!`
+      );
+    }
+
+    function updateEventCountdown() {
+      const now = new Date();
+      let targetYear = now.getFullYear();
+      let deadline = new Date(targetYear, 10, 30, 23, 59, 59);
+
+      if (now > deadline) {
+        deadline = new Date(targetYear + 1, 10, 30, 23, 59, 59);
+      }
+
+      const diff = Math.max(0, deadline.getTime() - now.getTime());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      const dEl = document.getElementById('cdDays');
+      const hEl = document.getElementById('cdHours');
+      const mEl = document.getElementById('cdMinutes');
+      const sEl = document.getElementById('cdSeconds');
+
+      if (dEl) dEl.textContent = String(days).padStart(2, '0');
+      if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
+      if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    function renderPubgPackages() {
+      const grid = document.getElementById('pubgPackagesGrid');
+      const searchInput = document.getElementById('ucSearchInput');
+      if (!grid) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+      const filtered = PUBG_UC_PACKAGES.filter((pkg) => {
+        if (!query) return true;
+        const total = pkg.base + pkg.bonus;
+        return (
+          String(pkg.base).includes(query) ||
+          String(pkg.bonus).includes(query) ||
+          String(total).includes(query) ||
+          String(pkg.price).includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-slateDark border border-slate-800 p-8 text-center">
+            <p class="text-base font-black text-slate-300">لا توجد باقة مطابقة لبحثك "${query}"</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((pkg) => {
+        const totalUc = pkg.base + pkg.bonus;
+        const cardBorder = pkg.vip
+          ? 'border-amber-500/40 vip-card bg-gradient-to-b from-cardDark to-[#17130D]'
+          : 'border-slate-800 bg-cardDark';
+
+        const badgeHtml = pkg.tag
+          ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-black ${pkg.vip ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30' : 'bg-electric/15 text-electric border border-electric/30'}">${pkg.tag}</span>`
+          : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/5 text-slate-400">شحن ID 🆔</span>`;
+
+        return `
+          <article class="uc-card rounded-3xl border ${cardBorder} p-5 flex flex-col justify-between gap-4 relative overflow-hidden">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                ${badgeHtml}
+                <span class="text-xs font-black text-amber-400 num-tabular">+${pkg.bonus} هدية</span>
+              </div>
+
+              <div class="rounded-2xl bg-obsidian/90 border border-slate-800/90 p-3.5 text-center space-y-1">
+                <div dir="ltr" class="text-xl sm:text-2xl font-black text-white num-tabular tracking-tight">
+                  ${pkg.base} <span class="text-amber-400">+ ${pkg.bonus}${pkg.extraGift ? ' + 🎁' : ''}</span> <span class="text-electric text-base">UC</span>
+                </div>
+                <div class="text-xs font-extrabold text-slate-400">
+                  الإجمالي: <span class="text-white font-black num-tabular">${totalUc}</span> شدة${pkg.extraGift ? ' + هدية إضافية 🎁' : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400">السعر</div>
+                <div dir="ltr" class="text-2xl font-black ${pkg.vip ? 'text-amber-300' : 'text-electric'} num-tabular">
+                  ${pkg.price} <span class="text-xs font-extrabold text-slate-300">L.E</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="openPubgOrderModal('${pkg.id}')"
+                class="px-4 py-3 rounded-2xl ${pkg.vip ? 'bg-gradient-to-l from-amber-500 to-yellow-400 text-obsidian' : 'bg-electric hover:bg-babyBlue text-obsidian'} font-black text-sm shadow-md transition active:scale-95 cursor-pointer"
+              >
+                اطلب الآن
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPopularitySections() {
+      const cashGrid = document.getElementById('popCashGrid');
+      const jahfalaGrid = document.getElementById('popJahfalaGrid');
+      const ucGrid = document.getElementById('popUcGrid');
+
+      if (cashGrid) {
+        cashGrid.innerHTML = POP_CASH_ITEMS.map((item) => `
+          <article class="uc-card rounded-3xl border border-slate-800 bg-cardDark p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                  ${item.badge}
+                </span>
+                <span class="text-xs font-black text-amber-300">نشتري منك</span>
+              </div>
+              <h4 class="text-lg font-black text-white">${item.title}</h4>
+              <p class="text-xs font-bold text-slate-400">${item.subtitle}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400">نشتري بـ</div>
+                <div dir="ltr" class="text-xl sm:text-2xl font-black text-emerald-400 num-tabular">
+                  ${item.unitValue} <span class="text-xs font-extrabold text-slate-300">L.E</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="openPopularitySellModal('${item.id}', 'cash')"
+                class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm transition active:scale-95 cursor-pointer"
+              >
+                ${item.cta}
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      if (jahfalaGrid) {
+        jahfalaGrid.innerHTML = POP_JAHFALA_ITEMS.map((item) => `
+          <article class="uc-card vip-card rounded-3xl border border-amber-500/35 bg-gradient-to-b from-cardDark to-[#17130D] p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-400/35">
+                  ${item.badge}
+                </span>
+                <span class="text-xs font-black text-amber-300">شراء مباشر</span>
+              </div>
+              <h4 class="text-xl font-black text-white">${item.title}</h4>
+              <p class="text-xs sm:text-sm font-extrabold text-amber-200">${item.subtitle}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400">سعر الشراء</div>
+                <div dir="ltr" class="text-xl sm:text-2xl font-black text-amber-300 num-tabular">
+                  ${item.unitValue} <span class="text-xs font-extrabold text-slate-300">L.E</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="openPopularitySellModal('${item.id}', 'cash')"
+                class="px-4 py-3 rounded-2xl bg-gradient-to-l from-amber-500 to-yellow-400 text-obsidian font-black text-xs sm:text-sm transition active:scale-95 cursor-pointer"
+              >
+                ${item.cta}
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      if (ucGrid) {
+        ucGrid.innerHTML = POP_UC_ITEMS.map((item) => {
+          const displayAmount = item.customDisplay || `${item.unitValue} UC`;
+          return `
+            <article class="uc-card rounded-3xl border border-slate-800 bg-cardDark p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-electric/15 text-electric border border-electric/30">
+                    ${item.badge}
+                  </span>
+                  <span class="text-xs font-black text-electric">مقابل UC</span>
+                </div>
+                <h4 class="text-lg font-black text-white">${item.title}</h4>
+                <p class="text-xs font-bold text-slate-400">${item.subtitle}</p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[11px] font-bold text-slate-400">تستلم</div>
+                  <div dir="ltr" class="text-xl sm:text-2xl font-black text-electric num-tabular">
+                    ${displayAmount}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="openPopularitySellModal('${item.id}', 'uc')"
+                  class="px-4 py-2.5 rounded-2xl bg-electric hover:bg-babyBlue text-obsidian font-black text-xs sm:text-sm transition active:scale-95 cursor-pointer"
+                >
+                  ${item.cta}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderPesPackages() {
+      const grid = document.getElementById('pesPackagesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = PES_COIN_PACKAGES.map((pkg) => {
+        const cardBorder = pkg.vip
+          ? 'border-amber-500/40 vip-card bg-gradient-to-b from-cardDark to-[#17130D]'
+          : 'border-slate-800 bg-cardDark';
+
+        const badgeHtml = pkg.tag
+          ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-black ${pkg.vip ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30' : 'bg-electric/15 text-electric border border-electric/30'}">${pkg.tag}</span>`
+          : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/5 text-slate-400">بيس 🏆</span>`;
+
+        return `
+          <article class="uc-card rounded-3xl border ${cardBorder} p-5 flex flex-col justify-between gap-4 relative overflow-hidden">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                ${badgeHtml}
+                <span class="text-xs font-black text-electric num-tabular">Coins</span>
+              </div>
+
+              <div class="rounded-2xl bg-obsidian/90 border border-slate-800/90 p-3.5 text-center space-y-1">
+                <div dir="ltr" class="text-xl sm:text-2xl font-black text-white num-tabular tracking-tight">
+                  ${pkg.coins} <span class="text-electric text-sm sm:text-base">Coins</span>
+                </div>
+                <div class="text-xs font-extrabold text-slate-400">
+                  بيس (eFootball PES)
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400">السعر</div>
+                <div dir="ltr" class="text-2xl font-black ${pkg.vip ? 'text-amber-300' : 'text-electric'} num-tabular">
+                  ${pkg.price} <span class="text-xs font-extrabold text-slate-300">L.E</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="openPesOrderModal('${pkg.id}')"
+                class="px-4 py-3 rounded-2xl ${pkg.vip ? 'bg-gradient-to-l from-amber-500 to-yellow-400 text-obsidian' : 'bg-electric hover:bg-babyBlue text-obsidian'} font-black text-sm shadow-md transition active:scale-95 cursor-pointer"
+              >
+                اطلب الآن
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openPesOrderModal(pkgId) {
+      const pkg = PES_COIN_PACKAGES.find((p) => p.id === pkgId);
+      if (!pkg) return;
+
+      checkoutState.mode = 'buy';
+      checkoutState.paymentMethod = 'vodafone';
+      checkoutState.item = {
+        badge: 'بيس (eFootball PES) 🏆',
+        title: `${pkg.coins} Coins`,
+        subtitle: 'شحن كوينز بيس eFootball',
+        unitPrice: pkg.price,
+        unitSuffix: 'L.E',
+        repeatable: false,
+        requiresId: false,
+        idLabel: 'بيانات حسابك في بيس (ID / Konami ID)',
+        idPlaceholder: 'اكتب بيانات أو ID حسابك في بيس',
+        idHint: 'اكتب بيانات الحساب المطلوبة للشحن بدقة.',
+      };
+      checkoutState.quantity = 1;
+      openModalUI();
+    }
+
+    function renderFifaPackages() {
+      const grid = document.getElementById('fifaPackagesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = FIFA_FC_PACKAGES.map((pkg) => {
+        const cardBorder = pkg.vip
+          ? 'border-amber-500/40 vip-card bg-gradient-to-b from-cardDark to-[#17130D]'
+          : 'border-slate-800 bg-cardDark';
+
+        const badgeHtml = pkg.tag
+          ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-black ${pkg.vip ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30' : 'bg-electric/15 text-electric border border-electric/30'}">${pkg.tag}</span>`
+          : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/5 text-slate-400">فيفا ⚽</span>`;
+
+        return `
+          <article class="uc-card rounded-3xl border ${cardBorder} p-5 flex flex-col justify-between gap-4 relative overflow-hidden">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                ${badgeHtml}
+                <span class="text-xs font-black text-electric num-tabular">FC Points</span>
+              </div>
+
+              <div class="rounded-2xl bg-obsidian/90 border border-slate-800/90 p-3.5 text-center space-y-1">
+                <div dir="ltr" class="text-xl sm:text-2xl font-black text-white num-tabular tracking-tight">
+                  ${pkg.points} <span class="text-electric text-sm sm:text-base">FC Points</span>
+                </div>
+                <div class="text-xs font-extrabold text-slate-400">
+                  فيفا (FIFA / FC)
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400">السعر</div>
+                <div dir="ltr" class="text-2xl font-black ${pkg.vip ? 'text-amber-300' : 'text-electric'} num-tabular">
+                  ${pkg.price} <span class="text-xs font-extrabold text-slate-300">L.E</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="openFifaOrderModal('${pkg.id}')"
+                class="px-4 py-3 rounded-2xl ${pkg.vip ? 'bg-gradient-to-l from-amber-500 to-yellow-400 text-obsidian' : 'bg-electric hover:bg-babyBlue text-obsidian'} font-black text-sm shadow-md transition active:scale-95 cursor-pointer"
+              >
+                اطلب الآن
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openFifaOrderModal(pkgId) {
+      const pkg = FIFA_FC_PACKAGES.find((p) => p.id === pkgId);
+      if (!pkg) return;
+
+      checkoutState.mode = 'buy';
+      checkoutState.paymentMethod = 'vodafone';
+      checkoutState.item = {
+        badge: 'فيفا (FIFA / FC) ⚽',
+        title: `${pkg.points} FC Points`,
+        subtitle: 'شحن نقاط فيفا FC Points',
+        unitPrice: pkg.price,
+        unitSuffix: 'L.E',
+        repeatable: false,
+        requiresId: false,
+        idLabel: 'الـ ID أو بيانات الحساب في فيفا',
+        idPlaceholder: 'اكتب الـ ID أو بيانات حسابك في فيفا',
+        idHint: 'اكتب الـ ID أو تفاصيل الحساب المطلوبة للشحن بدقة.',
+      };
+      checkoutState.quantity = 1;
+      openModalUI();
+    }
+
+    function renderFreeFirePackages() {
+      const grid = document.getElementById('freeFirePackagesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = FREE_FIRE_PACKAGES.map((pkg) => {
+        const cardBorder = pkg.vip
+          ? 'border-amber-500/40 vip-card bg-gradient-to-b from-cardDark to-[#17130D]'
+          : 'border-slate-800 bg-cardDark';
+
+        const badgeHtml = pkg.tag
+          ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-black ${pkg.vip ? 'bg-amber-500/20 text-amber-300 border border-amber-400/30' : 'bg-electric/15 text-electric border border-electric/30'}">${pkg.tag}</span>`
+          : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/5 text-slate-400">فري فاير 💎</span>`;
+
+        return `
+          <article class="uc-card rounded-3xl border ${cardBorder} p-5 flex flex-col justify-between gap-4 relative overflow-hidden">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                ${badgeHtml}
+                <span class="text-xs font-black text-electric num-tabular">جواهر</span>
+              </div>
+
+              <div class="rounded-2xl bg-obsidian/90 border border-slate-800/90 p-3.5 text-center space-y-1">
+                <div dir="ltr" class="text-2xl font-black text-white num-tabular tracking-tight">
+                  ${pkg.gems} <span class="text-electric text-lg">💎</span>
+                </div>
+                <div class="text-xs font-extrabold text-slate-400">
+                  فري فاير (Free Fire)
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-slate-400">السعر</div>
+                <div dir="ltr" class="text-2xl font-black ${pkg.vip ? 'text-amber-300' : 'text-electric'} num-tabular">
+                  ${pkg.price} <span class="text-xs font-extrabold text-slate-300">L.E</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="openFreeFireOrderModal('${pkg.id}')"
+                class="px-4 py-3 rounded-2xl ${pkg.vip ? 'bg-gradient-to-l from-amber-500 to-yellow-400 text-obsidian' : 'bg-electric hover:bg-babyBlue text-obsidian'} font-black text-sm shadow-md transition active:scale-95 cursor-pointer"
+              >
+                اطلب الآن
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openFreeFireOrderModal(pkgId) {
+      const pkg = FREE_FIRE_PACKAGES.find((p) => p.id === pkgId);
+      if (!pkg) return;
+
+      checkoutState.mode = 'buy';
+      checkoutState.paymentMethod = 'vodafone';
+      checkoutState.item = {
+        badge: 'فري فاير (Free Fire) 💎',
+        title: `${pkg.gems} جوهرة 💎`,
+        subtitle: 'شحن جواهر فري فاير بالـ ID',
+        unitPrice: pkg.price,
+        unitSuffix: 'L.E',
+        repeatable: false,
+        requiresId: true,
+        idLabel: 'أدخل رقم الـ ID في فري فاير *',
+        idPlaceholder: 'مثال: 1234567890',
+        idHint: 'تأكد من كتابة رقم الـ ID الخاص بحسابك في فري فاير بدقة.',
+      };
+      checkoutState.quantity = 1;
+      openModalUI();
+    }
+
+    function renderGrowthPackages() {
+      const grid = document.getElementById('growthPackagesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = GROWTH_PACKAGES.map((pack) => `
+        <article class="uc-card rounded-3xl border border-slate-800 bg-cardDark p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                ${pack.badge}
+              </span>
+              <span class="text-lg">🤩</span>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-black text-white">${pack.title}</h3>
+              <p class="text-sm font-extrabold text-electric mt-1">${pack.rewardText}</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold text-slate-400">السعر</div>
+              <div dir="ltr" class="text-2xl font-black text-white num-tabular">
+                ${pack.price} <span class="text-xs font-extrabold text-slate-400">L.E</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="openGrowthOrderModal('${pack.id}')"
+              class="px-4 py-3 rounded-2xl bg-electric hover:bg-babyBlue text-obsidian font-black text-sm shadow-md transition active:scale-95 cursor-pointer"
+            >
+              اطلب الآن
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function switchTab(tabKey, shouldScroll = false) {
+      const tabs = ['pubg', 'freefire', 'fifa', 'pes', 'popularity', 'growth', 'other'];
+
+      tabs.forEach((key) => {
+        const btn = document.getElementById(`tabBtn-${key}`);
+        const panel = document.getElementById(`tabPanel-${key}`);
+
+        if (btn) {
+          if (key === tabKey) {
+            btn.classList.remove('bg-cardDark', 'text-slate-200', 'border', 'border-slate-800');
+            btn.classList.add('bg-electric', 'text-obsidian', 'shadow-lg', 'shadow-electric/20');
+            btn.setAttribute('aria-selected', 'true');
+          } else {
+            btn.classList.remove('bg-electric', 'text-obsidian', 'shadow-lg', 'shadow-electric/20');
+            btn.classList.add('bg-cardDark', 'text-slate-200', 'border', 'border-slate-800');
+            btn.setAttribute('aria-selected', 'false');
+          }
+        }
+
+        if (panel) {
+          if (key === tabKey) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        }
+      });
+
+      const searchWrap = document.getElementById('pubgSearchWrapper');
+      if (searchWrap) {
+        if (tabKey === 'pubg') {
+          searchWrap.classList.remove('hidden');
+        } else {
+          searchWrap.classList.add('hidden');
+        }
+      }
+
+      if (shouldScroll) {
+        const section = document.getElementById('storeSection');
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function selectCustomGameAndSwitch(gameName) {
+      switchTab('other');
+      const selectEl = document.getElementById('customGameSelect');
+      if (selectEl) {
+        selectEl.value = gameName;
+      }
+      const section = document.getElementById('storeSection');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function openPubgOrderModal(pkgId) {
+      const pkg = PUBG_UC_PACKAGES.find((p) => p.id === pkgId);
+      if (!pkg) return;
+
+      const totalUc = pkg.base + pkg.bonus;
+      checkoutState.mode = 'buy';
+      checkoutState.paymentMethod = 'vodafone';
+      checkoutState.item = {
+        badge: 'شحن ببجي العالمية 🆔',
+        title: `${pkg.base} + ${pkg.bonus}${pkg.extraGift ? ' + 🎁' : ''} UC`,
+        subtitle: `الإجمالي: ${totalUc} شدة (منهم ${pkg.bonus} زيادة حدث الشراء)`,
+        unitPrice: pkg.price,
+        unitSuffix: 'L.E',
+        repeatable: false,
+        requiresId: true,
+        idLabel: 'أدخل رقم الـ ID في ببجي العالمية *',
+        idPlaceholder: 'مثال: 5123456789',
+        idHint: 'تأكد من كتابة رقم الـ ID الخاص بحسابك بدقة.',
+      };
+      checkoutState.quantity = 1;
+      openModalUI();
+    }
+
+    function openGrowthOrderModal(packId) {
+      const pack = GROWTH_PACKAGES.find((p) => p.id === packId);
+      if (!pack) return;
+
+      checkoutState.mode = 'buy';
+      checkoutState.paymentMethod = 'vodafone';
+      checkoutState.item = {
+        badge: pack.category,
+        title: pack.title,
+        subtitle: pack.rewardText,
+        unitPrice: pack.price,
+        unitSuffix: 'L.E',
+        repeatable: pack.repeatable,
+        qtyLabel: 'الكمية (متاح التكرار):',
+        requiresId: pack.requiresId,
+        idLabel: pack.requiresId
+          ? 'أدخل رقم الـ ID في اللعبة *'
+          : 'ملاحظات أو بيانات الحساب (شحن QR)',
+        idPlaceholder: pack.requiresId
+          ? 'مثال: 5123456789'
+          : 'اكتب اسمك أو أي ملاحظة للتواصل السريع (اختياري)',
+        idHint: pack.requiresId
+          ? 'تأكد من كتابة رقم الـ ID الخاص بحسابك بدقة.'
+          : 'حزمة الازدهار تُشحن بنظام QR عند التواصل معنا.',
+      };
+      checkoutState.quantity = 1;
+      openModalUI();
+    }
+
+    function openPopularitySellModal(itemId, defaultPayoutType) {
+      const allPop = [...POP_CASH_ITEMS, ...POP_JAHFALA_ITEMS, ...POP_UC_ITEMS];
+      const found = allPop.find((x) => x.id === itemId);
+      if (!found) return;
+
+      const isUcMode = defaultPayoutType === 'uc';
+      checkoutState.mode = 'sell';
+      checkoutState.paymentMethod = isUcMode ? 'uc' : 'vodafone';
+      checkoutState.item = {
+        badge: found.badge,
+        title: found.title,
+        subtitle: found.subtitle,
+        unitPrice: found.unitValue,
+        unitSuffix: found.unit,
+        customDisplay: found.customDisplay || null,
+        repeatable: found.repeatable,
+        qtyLabel: found.qtyLabel || 'الكمية:',
+        requiresId: isUcMode,
+        idLabel: 'أدخل رقم الـ ID اللي هيستلم الشدات UC *',
+        idPlaceholder: 'مثال: 5123456789',
+        idHint: 'اكتب رقم الـ ID اللي هتستلم عليه الشدات فقط.',
+      };
+      checkoutState.quantity = 1;
+      openModalUI();
+    }
+
+    function openModalUI() {
+      const backdrop = document.getElementById('orderModalBackdrop');
+      const idInput = document.getElementById('modalPlayerIdInput');
+      const receiverInput = document.getElementById('modalReceiverInput');
+      if (idInput) idInput.value = '';
+      if (receiverInput) receiverInput.value = '';
+
+      updateModalContent();
+      if (backdrop) {
+        backdrop.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeOrderModal() {
+      const backdrop = document.getElementById('orderModalBackdrop');
+      if (backdrop) {
+        backdrop.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function changeModalQuantity(delta) {
+      if (!checkoutState.item || !checkoutState.item.repeatable) return;
+      const nextQty = checkoutState.quantity + delta;
+      if (nextQty >= 1 && nextQty <= 50) {
+        checkoutState.quantity = nextQty;
+        updateModalContent();
+      }
+    }
+
+    function selectPaymentMethod(method) {
+      checkoutState.paymentMethod = method;
+      updateModalContent();
+    }
+
+    function updateModalContent() {
+      const item = checkoutState.item;
+      if (!item) return;
+
+      const isSell = checkoutState.mode === 'sell';
+      const totalAmount = item.unitPrice * checkoutState.quantity;
+
+      document.getElementById('modalHeaderTag').textContent = isSell
+        ? 'بيع الشعبية / الجحفلة لـ SG STORE'
+        : 'إتمام طلب الشحن';
+      document.getElementById('modalTitle').textContent = isSell
+        ? 'تفاصيل البيع وطريقة الاستلام'
+        : 'تفاصيل الباقة والدفع';
+
+      document.getElementById('modalPackBadge').textContent = item.badge;
+      document.getElementById('modalPackTitle').textContent = item.title;
+      document.getElementById('modalPackSub').textContent = item.subtitle;
+
+      document.getElementById('modalTotalLabel').textContent = isSell
+        ? 'إجمالي المقابل لك'
+        : 'الإجمالي المطلوب';
+
+      let displayTotal = `${totalAmount} ${item.unitSuffix}`;
+      if (item.customDisplay && checkoutState.quantity === 1) {
+        displayTotal = item.customDisplay;
+      }
+      document.getElementById('modalTotalPrice').textContent = displayTotal;
+
+      const qtyRow = document.getElementById('modalQuantityRow');
+      const qtyLabel = document.getElementById('modalQuantityLabel');
+      const qtyVal = document.getElementById('modalQuantityValue');
+      if (item.repeatable) {
+        qtyRow.classList.remove('hidden');
+        qtyLabel.textContent = item.qtyLabel || 'الكمية:';
+        qtyVal.textContent = String(checkoutState.quantity);
+      } else {
+        qtyRow.classList.add('hidden');
+      }
+
+      const idLabel = document.getElementById('modalPlayerIdLabel');
+      const idInput = document.getElementById('modalPlayerIdInput');
+      const idHint = document.getElementById('modalPlayerIdHint');
+      idLabel.textContent = item.idLabel;
+      idInput.placeholder = item.idPlaceholder;
+      idHint.textContent = item.idHint;
+
+      const vfBtn = document.getElementById('payBtn-vodafone');
+      const ipBtn = document.getElementById('payBtn-instapay');
+      const payTitle = document.getElementById('paymentMethodTitle');
+      const ussdBox = document.getElementById('vodafoneUssdBox');
+      const ussdText = document.getElementById('modalUssdCodeText');
+      const ussdLink = document.getElementById('modalUssdDialLink');
+      const reminderBox = document.getElementById('modalReminderBox');
+
+      const idFieldWrap = idInput ? idInput.parentElement : null;
+      const receiverWrap = document.getElementById('modalReceiverFieldWrapper');
+      const receiverLabel = document.getElementById('modalReceiverLabel');
+      const receiverInput = document.getElementById('modalReceiverInput');
+      const receiverHint = document.getElementById('modalReceiverHint');
+      const payInfoBox = document.getElementById('paymentInfoBox');
+
+      const methodHeading = document.getElementById('modalMethodHeading');
+      const methodButtons = document.getElementById('modalMethodButtons');
+
+      if (isSell) {
+        payInfoBox.classList.add('hidden');
+        if (methodHeading) methodHeading.classList.add('hidden');
+        if (methodButtons) methodButtons.classList.add('hidden');
+
+        if (checkoutState.paymentMethod === 'uc') {
+          item.requiresId = true;
+          if (idFieldWrap) idFieldWrap.classList.remove('hidden');
+          receiverWrap.classList.add('hidden');
+          idLabel.innerHTML = 'اكتب الـ ID فقط <span class="text-red-400">*</span>';
+          idInput.placeholder = '5123456789';
+          idHint.textContent = 'اكتب الـ ID اللي هيستلم الشدات فقط.';
+          reminderBox.innerHTML = '🎮 بعد إرسال الشعبية أو الجحفلة، خد <span class="underline">إسكرين شوت</span> وابعته مع الـ ID على واتساب أو تيليجرام.';
+        } else {
+          item.requiresId = false;
+          if (idFieldWrap) idFieldWrap.classList.add('hidden');
+          receiverWrap.classList.remove('hidden');
+          receiverLabel.innerHTML = 'اكتب رقم الكاش فقط <span class="text-red-400">*</span>';
+          receiverInput.placeholder = '01012345678';
+          receiverHint.textContent = 'اكتب رقم الكاش اللي هيستلم الفلوس فقط.';
+          reminderBox.innerHTML = '💵 بعد إرسال الشعبية أو الجحفلة، خد <span class="underline">إسكرين شوت</span> وابعته مع رقم الكاش على واتساب أو تيليجرام.';
+        }
+
+        document.getElementById('submitWhatsappText').textContent = 'إرسال طلب البيع عبر واتساب';
+        document.getElementById('submitTelegramText').textContent = 'إرسال طلب البيع عبر تيليجرام';
+      } else {
+        if (methodHeading) {
+          methodHeading.classList.remove('hidden');
+          methodHeading.textContent = 'اختر وسيلة الدفع:';
+        }
+        if (methodButtons) methodButtons.classList.remove('hidden');
+        if (idFieldWrap) idFieldWrap.classList.remove('hidden');
+        receiverWrap.classList.add('hidden');
+        payInfoBox.classList.remove('hidden');
+        document.getElementById('payBtnVodafoneText').textContent = 'فودافون كاش';
+        document.getElementById('payBtnInstapayText').textContent = 'انستاباي (InstaPay)';
+
+        if (checkoutState.paymentMethod === 'vodafone') {
+          vfBtn.className = 'py-3 px-3 rounded-2xl border-2 border-red-500 bg-red-500/15 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
+          ipBtn.className = 'py-3 px-3 rounded-2xl border-2 border-slate-700 bg-obsidian text-slate-300 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
+          payTitle.textContent = 'رقم محفظة فودافون كاش:';
+          ussdBox.classList.remove('hidden');
+
+          const rawUssd = `*9*7*${PAYMENT_NUMBER}*${totalAmount}#`;
+          ussdText.textContent = rawUssd;
+          ussdLink.href = `tel:*9*7*${PAYMENT_NUMBER}*${totalAmount}%23`;
+        } else {
+          ipBtn.className = 'py-3 px-3 rounded-2xl border-2 border-purple-500 bg-purple-500/15 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
+          vfBtn.className = 'py-3 px-3 rounded-2xl border-2 border-slate-700 bg-obsidian text-slate-300 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer';
+          payTitle.textContent = 'رقم حساب انستاباي (InstaPay):';
+          ussdBox.classList.add('hidden');
+        }
+
+        reminderBox.innerHTML = '📸 بعد التحويل، خد <span class="underline">اسكرين شوت لرسالة التأكيد</span> وابعتها مع الطلب على واتساب أو تيليجرام.';
+        document.getElementById('submitWhatsappText').textContent = 'إرسال الطلب عبر واتساب';
+        document.getElementById('submitTelegramText').textContent = 'إرسال الطلب عبر تيليجرام';
+      }
+    }
+
+    function submitModalOrder(platform) {
+      const item = checkoutState.item;
+      if (!item) return;
+
+      const idInput = document.getElementById('modalPlayerIdInput');
+      const receiverInput = document.getElementById('modalReceiverInput');
+      const playerIdVal = idInput ? idInput.value.trim() : '';
+      const receiverVal = receiverInput ? receiverInput.value.trim() : '';
+
+      const isSell = checkoutState.mode === 'sell';
+
+      if (isSell) {
+        if (checkoutState.paymentMethod === 'uc') {
+          if (!playerIdVal) {
+            showToast('من فضلك اكتب رقم الـ ID فقط أولاً!');
+            if (idInput) idInput.focus();
+            return;
+          }
+        } else {
+          if (!receiverVal) {
+            showToast('من فضلك اكتب رقم الكاش فقط أولاً!');
+            if (receiverInput) receiverInput.focus();
+            return;
+          }
+        }
+      } else if (item.requiresId && !playerIdVal) {
+        showToast('من فضلك اكتب رقم الـ ID الخاص بحسابك في اللعبة أولاً!');
+        if (idInput) idInput.focus();
+        return;
+      }
+
+      const totalAmount = item.unitPrice * checkoutState.quantity;
+      let displayTotal = `${totalAmount} ${item.unitSuffix}`;
+      if (item.customDisplay && checkoutState.quantity === 1) {
+        displayTotal = item.customDisplay;
+      }
+
+      let formattedMessage = '';
+
+      if (isSell) {
+        const isUcPayout = checkoutState.paymentMethod === 'uc';
+        const payoutTypeLabel = isUcPayout ? 'شدات UC' : 'فلوس (كاش)';
+        const payoutTargetLine = isUcPayout
+          ? `• الـ ID: ${playerIdVal}`
+          : `• رقم الكاش: ${receiverVal}`;
+
+        const lines = [
+          'السلام عليكم SG STORE 👋',
+          'عايز أبيع شعبية / جحفلة:',
+          `• القسم: ${item.badge}`,
+          `• البند: ${item.title}`,
+        ];
+
+        if (item.repeatable) {
+          lines.push(`• الكمية: ${checkoutState.quantity}`);
+        }
+
+        lines.push(`• المقابل: ${displayTotal}`);
+        lines.push(`• نوع الاستلام: ${payoutTypeLabel}`);
+        lines.push(payoutTargetLine);
+        lines.push('• هبعت إسكرين شوت التأكيد حالاً 📸');
+        formattedMessage = lines.join('\n');
+      } else {
+        const paymentLabel = checkoutState.paymentMethod === 'vodafone'
+          ? `فودافون كاش (${PAYMENT_NUMBER})`
+          : `انستاباي InstaPay (${PAYMENT_NUMBER})`;
+
+        const lines = [
+          'السلام عليكم SG STORE 👋',
+          'عايز أطلب شحن:',
+          `• القسم: ${item.badge}`,
+          `• الباقة: ${item.title}`,
+        ];
+
+        if (item.repeatable) {
+          lines.push(`• الكمية: ${checkoutState.quantity}`);
+        }
+
+        lines.push(`• الإجمالي: ${displayTotal}`);
+        lines.push(`• ${item.requiresId ? 'ID اللاعب' : 'ملاحظات'}: ${playerIdVal || 'شحن QR'}`);
+        lines.push(`• وسيلة الدفع: ${paymentLabel}`);
+        lines.push('• هبعت اسكرين شوت التحويل حالاً 📸');
+        formattedMessage = lines.join('\n');
+      }
+
+      if (platform === 'whatsapp') {
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        copyTextToClipboard(
+          formattedMessage,
+          'تم نسخ تفاصيل طلبك! الصق الرسالة في تيليجرام SG STORE مع الإسكرين شوت.'
+        );
+        setTimeout(() => {
+          window.open(TELEGRAM_STORE_URL, '_blank', 'noopener,noreferrer');
+        }, 450);
+      }
+    }
+
+    function submitCustomGameOrder(platform) {
+      const gameEl = document.getElementById('customGameSelect');
+      const packEl = document.getElementById('customGamePackInput');
+      const idEl = document.getElementById('customGamePlayerId');
+
+      const gameName = gameEl ? gameEl.value : '';
+      const packName = packEl ? packEl.value.trim() : '';
+      const playerId = idEl ? idEl.value.trim() : '';
+
+      if (!packName) {
+        showToast('من فضلك اكتب الباقة أو الكمية المطلوبة أولاً.');
+        if (packEl) packEl.focus();
+        return;
+      }
+
+      const message = [
+        'السلام عليكم SG STORE 👋',
+        'عايز أستفسر / أطلب شحن لعبة:',
+        `• اللعبة: ${gameName}`,
+        `• المطلوب: ${packName}`,
+        playerId ? `• الـ ID: ${playerId}` : null,
+      ].filter(Boolean).join('\n');
+
+      if (platform === 'whatsapp') {
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        copyTextToClipboard(
+          message,
+          'تم نسخ تفاصيل طلبك! جاري فتح تيليجرام المتجر...'
+        );
+        setTimeout(() => {
+          window.open(TELEGRAM_STORE_URL, '_blank', 'noopener,noreferrer');
+        }, 450);
+      }
+    }
+
+    document.getElementById('orderModalBackdrop').addEventListener('click', (event) => {
+      if (event.target.id === 'orderModalBackdrop') {
+        closeOrderModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPubgPackages();
+      renderPopularitySections();
+      renderGrowthPackages();
+      renderFreeFirePackages();
+      renderFifaPackages();
+      renderPesPackages();
+      updateEventCountdown();
+      setInterval(updateEventCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
