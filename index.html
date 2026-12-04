@@ -197,7 +197,7 @@
           <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-black">
             <span>🔥 عرض لفترة محدودة</span>
             <span class="text-slate-400">•</span>
-            <span>ينتهي يوم 30 نوفمبر (11/30)</span>
+            <span>ينتهي يوم 1/1</span>
           </div>
 
           <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
@@ -208,7 +208,7 @@
           </h1>
 
           <p class="text-sm sm:text-base font-bold text-slate-300 leading-relaxed max-w-2xl">
-            للناس اللي متعرفش الحدث اتجدد تاني وهيخلص يوم <span class="text-amber-300 font-black">11/30</span>.
+            للناس اللي متعرفش الحدث اتجدد تاني وهيخلص يوم <span class="text-amber-300 font-black">1/1</span>.
             اشحن شدات ببجي العالمية بالـ <span class="text-electric font-black">ID</span> بأقوى الأسعار في مصر، ومتاح شحن فري فاير، كول اوف ديوتي، فيفا، بيس، وموبايل ليجند، وشراء الشعبية والجحفلة.
           </p>
 
@@ -223,19 +223,19 @@
         <div class="lg:col-span-4 space-y-4">
           <div class="rounded-2xl bg-obsidian/80 border border-slate-800 p-4 sm:p-5 text-center space-y-3">
             <div class="text-xs font-black text-electric uppercase tracking-wider">
-              الوقت المتبقي على انتهاء الحدث (11/30)
+              الوقت المتبقي على انتهاء الحدث (1/1)
             </div>
             <div id="countdownGrid" dir="ltr" class="grid grid-cols-4 gap-2 num-tabular">
               <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
-                <div id="cdDays" class="text-xl sm:text-2xl font-black text-white">03</div>
+                <div id="cdDays" class="text-xl sm:text-2xl font-black text-white">00</div>
                 <div class="text-[10px] font-bold text-slate-400">يوم</div>
               </div>
               <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
-                <div id="cdHours" class="text-xl sm:text-2xl font-black text-electric">06</div>
+                <div id="cdHours" class="text-xl sm:text-2xl font-black text-electric">00</div>
                 <div class="text-[10px] font-bold text-slate-400">ساعة</div>
               </div>
               <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
-                <div id="cdMinutes" class="text-xl sm:text-2xl font-black text-white">47</div>
+                <div id="cdMinutes" class="text-xl sm:text-2xl font-black text-white">00</div>
                 <div class="text-[10px] font-bold text-slate-400">دقيقة</div>
               </div>
               <div class="rounded-xl bg-slateDark border border-slate-800 py-2.5 px-1">
@@ -1367,10 +1367,10 @@
     function updateEventCountdown() {
       const now = new Date();
       let targetYear = now.getFullYear();
-      let deadline = new Date(targetYear, 10, 30, 23, 59, 59);
+      let deadline = new Date(targetYear, 0, 1, 23, 59, 59);
 
       if (now > deadline) {
-        deadline = new Date(targetYear + 1, 10, 30, 23, 59, 59);
+        deadline = new Date(targetYear + 1, 0, 1, 23, 59, 59);
       }
 
       const diff = Math.max(0, deadline.getTime() - now.getTime());
@@ -2178,7 +2178,7 @@
 
         const lines = [
           'السلام عليكم SG STORE 👋',
-          'عايز أبيع شعبية / جحفلة:',
+          'عايز ابدل شعبيه / فوري',
           `• القسم: ${item.badge}`,
           `• البند: ${item.title}`,
         ];
